@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --color-accent: oklch(0.58 0.16 323);
+        --color-accent-hex: #a654b0;
+        --color-surface: #0a0a0a;
+        --color-surface-card: #171717;
+        --color-surface-border: #2a2a2a;
+        --color-text-primary: #f5f5f5;
+        --color-text-secondary: #a3a3a3;
+    }
+
+    * {
+        border-radius: 0 !important;
+    }
+
+    body {
+        font-family: 'IBM Plex Sans', sans-serif;
+        background-color: var(--color-surface);
+        color: var(--color-text-primary);
+    }
+
+    code, pre, .font-mono {
+        font-family: 'IBM Plex Mono', monospace;
+    }
+
+    a {
+        color: var(--color-accent-hex);
+    }
+
+    a:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent-hex);
+        text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent-hex);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-sm uppercase tracking-wider border-2 transition-colors;
+        font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .btn-primary {
+        @apply text-white;
+        background-color: var(--color-accent-hex);
+        border-color: var(--color-accent-hex);
+    }
+
+    .btn-primary:hover {
+        background-color: color-mix(in srgb, var(--color-accent-hex) 80%, black);
+        border-color: color-mix(in srgb, var(--color-accent-hex) 80%, black);
+    }
+
+    .btn-outline {
+        @apply text-white;
+        border-color: var(--color-surface-border);
+        background-color: transparent;
+    }
+
+    .btn-outline:hover {
+        border-color: var(--color-accent-hex);
+        color: var(--color-accent-hex);
+    }
+
+    .btn-danger {
+        @apply text-white;
+        border-color: #dc2626;
+        background-color: #dc2626;
+    }
+
+    .btn-danger:hover {
+        background-color: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+
+    .card {
+        background-color: var(--color-surface-card);
+        border: 2px solid var(--color-surface-border);
+        padding: 1.5rem;
+    }
+
+    .card-hover:hover {
+        border-color: var(--color-accent-hex);
+    }
+
+    .input {
+        @apply w-full px-4 py-3 text-sm border-2 transition-colors;
+        background-color: var(--color-surface-card);
+        border-color: var(--color-surface-border);
+        color: var(--color-text-primary);
+    }
+
+    .input:focus {
+        border-color: var(--color-accent-hex);
+        outline: none;
+    }
+
+    .input::placeholder {
+        color: var(--color-text-secondary);
+    }
+
+    select.input {
+        appearance: none;
+    }
+
+    .badge {
+        @apply inline-block px-2 py-0.5 text-xs font-mono font-semibold uppercase border;
+    }
+
+    .badge-accent {
+        background-color: var(--color-accent-hex);
+        border-color: var(--color-accent-hex);
+        color: white;
+    }
+
+    .table-nb {
+        @apply w-full text-sm border-2;
+        border-color: var(--color-surface-border);
+    }
+
+    .table-nb th {
+        @apply px-4 py-3 text-left font-mono text-xs uppercase tracking-wider;
+        background-color: var(--color-surface-card);
+        color: var(--color-text-secondary);
+        border-bottom: 2px solid var(--color-surface-border);
+    }
+
+    .table-nb td {
+        @apply px-4 py-3;
+        border-bottom: 1px solid var(--color-surface-border);
+    }
+
+    .table-nb tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-nb tr:hover td {
+        background-color: rgba(166, 84, 176, 0.05);
+    }
+}
