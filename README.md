@@ -27,7 +27,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-V project, delivered as a complete runnable codebase (9,184 files). Top-level layout: `app/`, `bootstrap/`, `config/`, `database/`, `public/`, `resources/`, `routes/`, `storage/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+V project, delivered as a complete runnable codebase (9,173 files). Top-level layout: `app/`, `bootstrap/`, `config/`, `database/`, `public/`, `resources/`, `routes/`, `storage/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
